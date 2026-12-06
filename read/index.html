@@ -2,199 +2,226 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wort für Wort</title>
-<meta name="description" content="PDFs Wort für Wort lesen: ruhig, konzentriert und offline. Alles bleibt auf deinem Gerät.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wort für Wort – Carl Remmes</title>
+<meta name="description" content="Wort für Wort: PDFs ruhig und konzentriert lesen, ein Wort nach dem anderen. Kostenlos, ohne Konto, alles bleibt auf deinem Gerät.">
+<link rel="canonical" href="https://carlremmes.com/read/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://carlremmes.com/read/">
+<meta property="og:title" content="Wort für Wort – PDFs ruhig lesen">
+<meta property="og:description" content="Ein Wort nach dem anderen: kostenlos, ohne Konto, alles bleibt auf deinem Gerät.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Wort für Wort">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111216" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../style.css">
 <style>
-@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
-/* VOICE: ruhig und sachlich, nichts lenkt vom Wort ab
-   IDEA: eine Leseschablone, also eine Karte mit Schlitz, durch den nur ein Wort scheint
-   PICTURE: das Lesefenster selbst, groß, mit roter Fixiermarke in der Mitte
-   COLOUR and TYPE: Weiß und Tinte, ein Signalrot nur für den Fixierbuchstaben; Atkinson Hyperlegible
-   LAYOUT: Fenster oben, Steuerung darunter, Bücher ganz unten; ganze Seite als Vollbild-Ansicht */
-:root{color-scheme:light;--bg:#fff;--ink:#14161b;--mute:#62666f;--card:#eceef3;--line:#d3d6de;--red:#d4231b;--slot:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111216;--ink:#ecebef;--mute:#9d9fa8;--card:#1c1e25;--line:#30333c;--red:#ff5b4f;--slot:#0a0b0e}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111216;--ink:#ecebef;--mute:#9d9fa8;--card:#1c1e25;--line:#30333c;--red:#ff5b4f;--slot:#0a0b0e}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:900px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
-button,input,select,textarea{font:inherit;color:inherit}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.slot:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.mute{color:var(--mute)}
+/* Wort für Wort im Design von carlremmes.com: Farben, Schrift, Pillen-Knöpfe und Flächen kommen aus style.css */
+.reader-hero{background:var(--blue-50);border-radius:28px;margin:16px auto 0;max-width:1140px;padding:clamp(24px,4vw,48px) clamp(14px,3vw,40px)}
+.rhead{max-width:640px;margin:0 auto 24px;text-align:center}
+.rhead h1{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-1px;margin:0 0 12px}
+.rhead p{font-size:clamp(16px,1.8vw,19px);color:var(--text-2);margin:0}
+.reader{max-width:860px;margin:0 auto}
+button.btn{border:0;cursor:pointer;font-family:inherit;background:#fff;color:var(--text);min-height:44px;justify-content:center}
+button.btn-primary{background:var(--blue);color:#fff}
+button.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.slot:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.field{font:inherit;font-size:16px;min-height:44px;border:0;border-radius:12px;background:#fff;color:var(--text);padding:0 12px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="read">
 
-<style>
-header h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
-header p{margin:0 0 22px;max-width:62ch}
-body.fokus header,body.fokus .load,body.fokus .keys,body.fokus .set{display:none}
-</style>
 <header>
-  <h1>Wort für Wort</h1>
-  <p class="mute" id="intro">Lade ein PDF oder füge Text ein. Die Wörter erscheinen einzeln im Fenster und laufen in deinem Tempo weiter. Funktioniert auch offline und lässt sich auf dem iPhone zum Home-Bildschirm hinzufügen.</p>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html#top" aria-label="Carl Remmes – zur Startseite">
+      <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+      Carl Remmes
+    </a>
+    <nav class="links" aria-label="Hauptnavigation">
+      <a href="../index.html#angebote">Angebote</a>
+      <a href="../index.html#formate">Formate</a>
+      <a href="../index.html#faq">Fragen</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="../index.html#kontakt">Anfrage</a>
+  </div>
 </header>
 
 <style>
-.card{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,32px)}
-.slot{position:relative;background:var(--slot);border-radius:12px;height:clamp(150px,26vw,210px);display:flex;align-items:center;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;box-shadow:inset 0 2px 8px rgb(0 0 0/.07)}
-body.fokus .slot{height:clamp(200px,42vh,380px)}
-.slot::before,.slot::after{content:"";position:absolute;left:50%;width:2px;height:16px;background:var(--red);transform:translateX(-1px)}
+.slot{position:relative;background:#fff;border-radius:var(--radius);height:clamp(150px,26vw,220px);display:flex;align-items:center;cursor:pointer;user-select:none;-webkit-user-select:none;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(11,74,139,.08)}
+.slot::before,.slot::after{content:"";position:absolute;left:50%;width:3px;height:16px;border-radius:2px;background:var(--amber);transform:translateX(-1.5px)}
 .slot::before{top:16px}.slot::after{bottom:16px}
-.hl{position:absolute;left:18px;right:18px;height:1px;background:var(--line)}
+.hl{position:absolute;left:20px;right:20px;height:1px;background:var(--blue-100)}
 .hl.t{top:24px}.hl.b{bottom:24px}
-.word{display:flex;width:100%;font-weight:700;font-size:60px;line-height:1.1;white-space:pre}
+.word{display:flex;width:100%;font-weight:700;font-size:60px;line-height:1.1;white-space:pre;letter-spacing:-.5px}
 .word .l{flex:1 1 0;text-align:right}
 .word .r{flex:1 1 0;text-align:left}
-.word .c{color:var(--red)}
-.note{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 2px 0;font-size:15px}
-.ctx{min-height:3.2em;margin:14px 2px 0;font-size:17px;max-width:70ch;transition:opacity .25s}
-.ctx mark{background:none;color:var(--red);font-weight:700}
+.word .c{color:var(--blue)}
+.rnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 4px 0;font-size:15px;color:var(--text-2)}
+.ctx{min-height:3.2em;margin:14px 4px 0;font-size:17px;color:var(--text-2);transition:opacity .25s}
+.ctx mark{background:none;color:var(--blue);font-weight:600}
 body.playing .ctx{opacity:0}
-.ctl{display:grid;gap:14px;margin-top:10px;transition:opacity .3s}
-body.playing .ctl{opacity:.16}
+.ctl{display:grid;gap:16px;margin-top:10px;transition:opacity .3s}
+body.playing .ctl{opacity:.18}
 body.playing .ctl:hover,body.playing .ctl:focus-within{opacity:1}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.play{min-width:120px;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.play{min-width:140px}
 .push{margin-left:auto}
-.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px}
-.bar label{display:flex;gap:10px;align-items:center;flex:1 1 260px}
-.bar select{flex:1;width:100%;text-overflow:ellipsis}
+.rbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px;color:var(--text-2)}
+.rbar label{display:flex;gap:10px;align-items:center;flex:1 1 260px}
+.rbar select{flex:1;width:100%}
 .pr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pr input{width:4.8em;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
-input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:0}
-.stat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:14px;font-variant-numeric:tabular-nums}
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 22px;align-items:center}
-.set label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.pr input{width:4.8em}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px;margin:0}
+.stat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:14px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 22px;align-items:center}
+.set label{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--text-2);min-height:44px}
 .set .wpm input{flex:1}
-.wpm b{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
-.chk{width:20px;height:20px;accent-color:var(--red);flex:none}
-.keys{margin:0;font-size:14px}
-@media(max-width:600px){.push{margin-left:0}.row .btn{flex:1 1 auto}.play{flex-basis:100%}}
+.wpm b{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right;color:var(--text)}
+.chk{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.keys{margin:0;font-size:13px;color:var(--text-3)}
+body.fokus header,body.fokus .rhead,body.fokus .below,body.fokus footer,body.fokus .keys,body.fokus .set{display:none}
+body.fokus .slot{height:clamp(200px,42vh,380px)}
+@media (max-width:720px){.push{margin-left:0}.row .btn{flex:1 1 auto;padding-left:14px;padding-right:14px}.play{flex-basis:100%}}
 </style>
-<section class="card" aria-label="Lesefenster">
-  <div class="slot" id="slot" tabindex="0" role="button" aria-label="Start oder Pause">
-    <div class="hl t"></div><div class="hl b"></div>
-    <div class="word" id="word"><span class="l"></span><span class="c"></span><span class="r"></span></div>
+<main>
+<section class="reader-hero" aria-label="Lesefenster">
+  <div class="rhead">
+    <h1>Wort für Wort</h1>
+    <p id="intro">PDFs ruhig lesen, ein Wort nach dem anderen. Deine Augen bleiben auf einem Punkt, der Text kommt von selbst zu dir.</p>
   </div>
-  <p class="note" id="note" hidden><span></span><button class="btn" id="jump" hidden>Dorthin springen</button><button class="btn" id="again" hidden>Von vorn</button></p>
-  <p class="ctx" id="ctx" aria-live="polite"></p>
-  <div class="ctl">
-    <div class="bar" id="bar" hidden>
-      <label id="chapwrap">Kapitel <select id="chap" class="btn" aria-label="Kapitel wählen"></select></label>
-      <span class="pr">PDF-Seiten <input type="number" id="pf" min="1" inputmode="numeric" aria-label="Von Seite"> bis <input type="number" id="pt" min="1" inputmode="numeric" aria-label="Bis Seite"> <button class="btn" id="apply">OK</button></span>
+  <div class="reader">
+    <div class="slot" id="slot" tabindex="0" role="button" aria-label="Start oder Pause">
+      <div class="hl t"></div><div class="hl b"></div>
+      <div class="word" id="word"><span class="l"></span><span class="c"></span><span class="r"></span></div>
     </div>
-    <div>
-      <input type="range" id="pos" min="0" max="0" value="0" aria-label="Position im Text">
-      <div class="stat mute"><span id="where">–</span><span id="left"></span></div>
+    <p class="rnote" id="note" hidden><span></span><button class="btn btn-small" id="jump" hidden>Dorthin springen</button><button class="btn btn-small" id="again" hidden>Von vorn</button></p>
+    <p class="ctx" id="ctx" aria-live="polite"></p>
+    <div class="ctl">
+      <div class="rbar" id="bar" hidden>
+        <label id="chapwrap">Kapitel <select id="chap" class="field" aria-label="Kapitel wählen"></select></label>
+        <span class="pr">PDF-Seiten <input type="number" id="pf" class="field" min="1" inputmode="numeric" aria-label="Von Seite"> bis <input type="number" id="pt" class="field" min="1" inputmode="numeric" aria-label="Bis Seite"> <button class="btn" id="apply">OK</button></span>
+      </div>
+      <div>
+        <input type="range" id="pos" min="0" max="0" value="0" aria-label="Position im Text">
+        <div class="stat"><span id="where">–</span><span id="left"></span></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="bs" title="Satz zurück (Umschalt + Pfeil links)">« Satz</button>
+        <button class="btn" id="bw" title="Wort zurück (Pfeil links)" aria-label="Wort zurück">‹</button>
+        <button class="btn btn-primary play" id="play">Start</button>
+        <button class="btn" id="fw" title="Wort vor (Pfeil rechts)" aria-label="Wort vor">›</button>
+        <button class="btn" id="fs" title="Satz vor (Umschalt + Pfeil rechts)">Satz »</button>
+        <button class="btn push" id="pgbtn" title="Ganze Seite zeigen (S)">Ganze Seite</button>
+        <button class="btn" id="fok">Fokus</button>
+      </div>
+      <div class="set">
+        <label class="wpm">Tempo <input type="range" id="wpm" min="100" max="700" step="10" value="250" aria-label="Wörter pro Minute"><span><b id="wpmv">250</b>/min</span></label>
+        <label>Wörter pro Anzeige <select id="chunk" class="field"><option>1</option><option>2</option><option>3</option></select></label>
+        <label>Audio-Takt <select id="tk" class="field"><option value="off">Aus</option><option value="leise">Leise</option><option value="laut">Deutlich</option></select></label>
+        <label><input type="checkbox" class="chk" id="pp" checked> Bei Satzzeichen kurz warten</label>
+        <label><input type="checkbox" class="chk" id="sc" checked> Bei Pause ganzen Satz zeigen</label>
+      </div>
+      <p class="keys">Leertaste: Start/Pause · ← →: Wort · Umschalt + ← →: Satz · ↑ ↓: Tempo · S: ganze Seite · Esc: zurück · Aufs Fenster tippen: Start/Pause</p>
     </div>
-    <div class="row">
-      <button class="btn" id="bs" title="Satz zurück (Umschalt + Pfeil links)">« Satz</button>
-      <button class="btn" id="bw" title="Wort zurück (Pfeil links)" aria-label="Wort zurück">‹</button>
-      <button class="btn play" id="play">Start</button>
-      <button class="btn" id="fw" title="Wort vor (Pfeil rechts)" aria-label="Wort vor">›</button>
-      <button class="btn" id="fs" title="Satz vor (Umschalt + Pfeil rechts)">Satz »</button>
-      <button class="btn push" id="pgbtn" title="Ganze Seite zeigen (S)">Ganze Seite</button>
-      <button class="btn" id="fok">Fokus</button>
-    </div>
-    <div class="set">
-      <label class="wpm">Tempo <input type="range" id="wpm" min="100" max="700" step="10" value="250" aria-label="Wörter pro Minute"><span><b id="wpmv">250</b>/min</span></label>
-      <label>Wörter pro Anzeige <select id="chunk" class="btn"><option>1</option><option>2</option><option>3</option></select></label>
-      <label>Audio-Takt <select id="tk" class="btn"><option value="off">Aus</option><option value="leise">Leise</option><option value="laut">Deutlich</option></select></label>
-      <label><input type="checkbox" class="chk" id="pp" checked> Bei Satzzeichen kurz warten</label>
-      <label><input type="checkbox" class="chk" id="sc" checked> Bei Pause ganzen Satz zeigen</label>
-    </div>
-    <p class="keys mute">Leertaste: Start/Pause · ← →: Wort · Umschalt + ← →: Satz · ↑ ↓: Tempo · S: ganze Seite · Esc: zurück · Aufs Fenster tippen: Start/Pause</p>
   </div>
 </section>
 
 <style>
-.load{margin-top:28px;display:grid;gap:14px}
-.load h2{font-size:22px;line-height:1.2;margin:0}
-.sync{margin:0;font-size:15px;display:flex;gap:8px;align-items:baseline}
-.sync::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--line);transform:translateY(-1px)}
-.sync.on::before{background:#2f9e5b}
-.lib{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.book{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
-.book.cur{border-color:var(--red)}
+.below .lead{margin-bottom:24px}
+.sync{justify-content:center}
+.lib{list-style:none;margin:0 auto 16px;padding:0;display:grid;gap:10px;max-width:760px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--gray-50);border-radius:18px;padding:14px 16px}
+.book.cur{box-shadow:inset 0 0 0 2px var(--blue)}
 .bi{display:grid}
 .bi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bi span{font-size:14px}
+.bi span{font-size:14px;color:var(--text-3)}
 @media(max-width:520px){.book{grid-template-columns:1fr 1fr}.bi{grid-column:1/-1}}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.drop.over{border-color:var(--red)}
-.file{position:relative;font-weight:700}
+.drop{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--blue-200)}
+.drop.over{border-color:var(--blue);background:var(--blue-50)}
+.drop span{color:var(--text-3);font-size:15px}
+.file{position:relative;cursor:pointer}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
-.msg{font-size:15px;margin:0}
+.msg{max-width:760px;margin:14px auto 0;text-align:center;font-size:15px;color:var(--text-2)}
 .msg:empty{display:none}
-details{border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-textarea{width:100%;min-height:140px;margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;resize:vertical}
+.paste{max-width:760px;margin:16px auto 0}
+textarea{width:100%;min-height:140px;margin:12px 0;padding:12px;border:0;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--text);resize:vertical}
+.how .steps{margin-top:8px}
+.priv{display:flex;gap:10px;align-items:center;justify-content:center;max-width:620px;margin:40px auto 0;padding:14px 20px;border:1px solid #E3E5EA;border-radius:18px;font-size:15px;color:var(--text-2)}
+.priv .i{font-size:20px;color:var(--green-dark)}
 </style>
-<section class="load" aria-label="Bücher">
-  <h2 id="libh">Deine Bücher</h2>
-  <p class="sync mute" id="sync">Verbindung wird hergestellt …</p>
-  <ul class="lib" id="lib"></ul>
-  <p class="mute" id="libempty" hidden>Noch keine Bücher. Füg ein PDF hinzu, dann erscheint es auch auf deinen anderen Geräten.</p>
-  <div class="drop" id="drop">
-    <label class="btn file">PDF hinzufügen<input type="file" id="file" accept="application/pdf,.pdf,.txt,text/plain"></label>
-    <span class="mute">oder ein PDF irgendwo auf die Seite ziehen</span>
-    <button class="btn push" id="inst" hidden>Als App installieren</button>
-  </div>
-  <p class="msg mute" id="msg" aria-live="polite"></p>
-  <details>
-    <summary>Text einfügen statt PDF</summary>
-    <textarea id="txt" placeholder="Text hier einfügen …" aria-label="Text einfügen"></textarea>
-    <button class="btn" id="usetxt">Text übernehmen</button>
-  </details>
-</section>
+<div class="below">
+  <section class="wrap" aria-labelledby="libh">
+    <h2 id="libh">PDF öffnen</h2>
+    <p class="lead sync" id="sync">Alles bleibt auf deinem Gerät.</p>
+    <ul class="lib" id="lib"></ul>
+    <p class="lead" id="libempty" hidden></p>
+    <div class="panel drop" id="drop">
+      <label class="btn btn-primary file">PDF auswählen<input type="file" id="file" accept="application/pdf,.pdf,.txt,text/plain"></label>
+      <span>oder ein PDF irgendwo auf die Seite ziehen</span>
+      <button class="btn" id="inst" hidden>Als App installieren</button>
+    </div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <details class="paste">
+      <summary>Text einfügen statt PDF</summary>
+      <textarea id="txt" placeholder="Text hier einfügen …" aria-label="Text einfügen"></textarea>
+      <button class="btn btn-primary" id="usetxt">Text übernehmen</button>
+    </details>
+  </section>
+
+  <section class="wrap how">
+    <h2>So geht's</h2>
+    <p class="lead">Ganzes Buch laden, Kapitel wählen, lesen.</p>
+    <div class="panel">
+      <div class="steps">
+        <div class="step"><div class="num">1</div><b>PDF laden</b><small>Das ganze Buch, kein Zuschneiden nötig</small></div>
+        <div class="step"><div class="num">2</div><b>Kapitel wählen</b><small>Aus den Lesezeichen oder per Seitenzahl</small></div>
+        <div class="step"><div class="num">3</div><b>Lesen</b><small>Mit S siehst du jederzeit die ganze Seite</small></div>
+      </div>
+    </div>
+    <p class="priv"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" /><path d="M9 12l2 2l4 -4" /></svg>Kostenlos, ohne Konto und ohne Tracking. Deine PDFs werden nicht hochgeladen. Auf dem iPhone: Teilen, dann „Zum Home-Bildschirm“, dann läuft es auch offline.</p>
+  </section>
 </div>
+</main>
+
+<footer class="wrap">
+  <p class="reach">Wort für Wort läuft komplett in deinem Browser. PDF-Darstellung mit <a href="https://mozilla.github.io/pdf.js/" style="margin:0">pdf.js</a> (Apache 2.0).</p>
+  © 2026 Carl Remmes
+  <br>
+  <a href="../impressum.html">Impressum</a>·<a href="../datenschutz.html">Datenschutz</a>
+</footer>
 
 <style>
-.foot{padding-top:0;font-size:14px}
-.foot a{color:inherit}
-</style>
-<footer class="wrap foot mute">Wort für Wort läuft komplett in deinem Browser, ohne Konto und ohne Tracking. PDF-Darstellung mit <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache 2.0), Schrift <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible</a> (SIL OFL 1.1). Ein Projekt von <a href="../">Carl Remmes</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
-
-<style>
-.pv{position:fixed;inset:0;z-index:20;background:var(--card);display:flex;flex-direction:column}
-.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);border-bottom:1px solid var(--line);background:var(--bg)}
-.pvbar span{flex:1 1 140px;font-size:15px;font-variant-numeric:tabular-nums;text-align:center}
-.pvscroll{flex:1;overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
-.pvpage{position:relative;margin:0 auto;background:#fff;box-shadow:0 2px 14px rgb(0 0 0/.18);cursor:crosshair}
+.pv{position:fixed;inset:0;z-index:20;background:var(--gray-50);display:flex;flex-direction:column}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}
+.pvbar .btn:not(.btn-primary){background:var(--gray-50)}
+.pvbar span{flex:1 1 140px;font-size:15px;font-variant-numeric:tabular-nums;text-align:center;color:var(--text-2)}
+.pvscroll{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.pvpage{position:relative;margin:0 auto;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.06),0 12px 32px rgba(11,74,139,.1);cursor:crosshair;overflow:hidden}
 .pvpage canvas{display:block}
 .mk{position:absolute;pointer-events:none;border-radius:3px}
-.mk.s{background:rgb(255 210 0/.38);mix-blend-mode:multiply}
-.mk.w{background:rgb(212 35 27/.22);outline:2px solid #d4231b;outline-offset:1px}
-.pvtext{max-width:70ch;margin:0 auto;padding:24px;background:var(--bg);color:var(--ink);border-radius:12px;font-size:18px;line-height:1.7;cursor:pointer}
-.pvtext .s{background:rgb(255 210 0/.35)}
-.pvtext .w{color:var(--red);font-weight:700;outline:2px solid var(--red);border-radius:3px}
-.pvhint{margin:0;padding:8px 14px 12px;text-align:center;font-size:14px;background:var(--bg)}
-.pvload{padding:40px;text-align:center}
+.mk.s{background:rgba(245,166,35,.32);mix-blend-mode:multiply}
+.mk.w{background:rgba(0,113,227,.16);outline:2px solid var(--blue);outline-offset:1px}
+.pvtext{max-width:70ch;margin:0 auto;padding:28px;background:#fff;border-radius:var(--radius);font-size:18px;line-height:1.7;cursor:pointer}
+.pvtext .s{background:var(--amber-100)}
+.pvtext .w{color:var(--blue);font-weight:600;outline:2px solid var(--blue);border-radius:3px}
+.pvhint{margin:0;padding:10px 14px 14px;text-align:center;font-size:14px;color:var(--text-3);background:#fff}
+.pvload{padding:40px;text-align:center;color:var(--text-3)}
 </style>
 <div class="pv" id="pv" hidden role="dialog" aria-label="Ganze Seite">
   <div class="pvbar">
     <button class="btn" id="pvprev">‹ Seite</button>
     <span id="pvlbl"></span>
     <button class="btn" id="pvnext">Seite ›</button>
-    <button class="btn play" id="pvclose">Weiterlesen</button>
+    <button class="btn btn-primary" id="pvclose">Weiterlesen</button>
   </div>
   <div class="pvscroll" id="pvscroll"><div class="pvpage" id="pvpage"></div></div>
-  <p class="pvhint mute">Gelb: der aktuelle Satz, rot umrandet: das aktuelle Wort. Tipp auf ein Wort, um dort weiterzulesen.</p>
+  <p class="pvhint">Gelb: der aktuelle Satz, blau umrandet: das aktuelle Wort. Tipp auf ein Wort, um dort weiterzulesen.</p>
 </div>
 
 <script>
@@ -257,7 +284,7 @@ const sync={books:null,settings:null,assets:null,on:false};
 
 const lbl=p=>book&&book.labels&&book.labels[p-1]?String(book.labels[p-1]):String(p);
 const cv=document.createElement('canvas').getContext('2d');
-const FONT='"Atkinson Hyperlegible",system-ui,sans-serif';
+const FONT='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
 const orp=n=>n<2?0:n<6?1:n<10?2:n<14?3:4;
 function render(t){
   const lead=t.match(/^[^\p{L}\p{N}]*/u)[0].length;

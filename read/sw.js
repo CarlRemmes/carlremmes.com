@@ -1,29 +1,30 @@
-// Wort für Wort: hält die App offline verfügbar.
-// Bei jeder Änderung an den Dateien die Versionsnummer erhöhen.
-const CACHE = 'wfw-v1';
+// Wort für Wort: hält /read offline verfügbar.
+// Bei jeder Änderung an den Dateien in /read die Versionsnummer erhöhen.
+const CACHE = 'wfw-read-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'lib/pdf.min.js', 'lib/pdf.worker.min.js',
-  'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../style.css', '../favicon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('wfw') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+// Seite und Stylesheet: erst Netz (damit Änderungen an der Website ankommen), nach 3 Sekunden oder offline aus dem Speicher.
+function fresh(req, key) {
+  const net = fetch(req).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); } return r; });
+  const slow = new Promise(res => setTimeout(res, 3000));
+  return Promise.race([net.catch(() => null), slow.then(() => null)])
+    .then(r => r || caches.match(key))
+    .then(r => r || net);
+}
 self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  if (req.mode === 'navigate') {
-    // Seite: erst Netz (für Updates), nach 3 Sekunden oder offline aus dem Speicher
-    const net = fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r; });
-    const slow = new Promise(res => setTimeout(res, 3000));
-    e.respondWith(Promise.race([net.catch(() => null), slow.then(() => null)])
-      .then(r => r || caches.match('index.html'))
-      .then(r => r || net));
-    return;
-  }
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (req.mode === 'navigate' && url.pathname.startsWith('/read')) { e.respondWith(fresh(req, 'index.html')); return; }
+  if (url.pathname === '/style.css') { e.respondWith(fresh(req, '../style.css')); return; }
+  if (!url.pathname.startsWith('/read/') && url.pathname !== '/favicon.svg') return;
   e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req)));
 });
